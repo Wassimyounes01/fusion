@@ -20,6 +20,18 @@ In the demo, “Say hello to the team” takes the single-call `delegate` route.
 
 The offline demo uses stand-in answers. Run your own tests before relying on generated code, even when it passes the syntax check.
 
+## Give a broken code draft another review automatically
+
+A direct chat answer can return a plausible function with a missing bracket. The person copying it into a project often becomes the first one to notice the syntax error.
+
+**Worked example** — Use a test adapter for a short JavaScript request and select the delegate route. Have it return `function total(items) { return items.length` with the closing brace missing. When the JavaScript syntax check runs, the invalid draft should trigger `full-fusion`. Look for `delegate-code-check-failed` in the escalation field. Feed a corrected draft into the same test to compare routes.
+
+**What you gain** — The application can spend extra review calls on a concrete failure. Test empty and populated arrays separately to check what the repaired function does.
+
+**When to keep it simple** — A local syntax checker is cheaper for a standalone function. Additional model calls still need behavior tests.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
