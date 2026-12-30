@@ -6,10 +6,29 @@
 
 <h1 align="center">⚖️ Fusion</h1>
 
+Choose how much review each AI request gets. A quick reply can take one model call, while a complex design can go through a draft, a second opinion and a final check.
+
+## Does a greeting need a second opinion?
+
+In the demo, “Say hello to the team” takes the single-call `delegate` route. A request to design a system that handles traffic spikes and outages explicitly asks for full review. It takes the `full-fusion` route, so you can see exactly which request gets the extra work.
+
+- **Handle mixed workloads** — Send routine summaries through the short path. Reserve multi-step review for the decisions your team needs to examine closely.
+- **Catch a broken code draft** — If a quick JavaScript draft fails the syntax check, the router escalates it for another pass. The caller can see why the route changed.
+
+> [!TIP]
+> Run `node examples/demo.cjs` and compare the `lane` printed for the greeting, the design question and the pair of coding tasks.
+
+The offline demo uses stand-in answers. Run your own tests before relying on generated code, even when it passes the syntax check.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>Route every task to the cheapest lane that still verifies — one model for the easy, a panel plus a judge for the hard.</b><br>
   <sub>Fusion is a front door for LLM work that picks the cheapest lane that still gets the right answer. Trivial tasks go to a single model. Homogeneous batches run speculative batch-fusion — draft cheap, verify the whole block in one judge pass, re-work only what fails. Hard or high-stakes tasks get the full panel: an author drafts, a second model cross-watches and refines, and a judge does a final correctness-and-elevate pass. Deterministic checks (node --check for code) gate every lane so nothing ships unverified. Every model is a one-function adapter, so Fusion is model-agnostic and runs $0 out of the box with a built-in echo model.</sub>
 </p>
+
+</details>
 
 <p align="center">
 <img src="https://img.shields.io/badge/license-MIT-4CC2E0" alt="MIT">
